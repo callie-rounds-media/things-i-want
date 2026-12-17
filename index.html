@@ -37,6 +37,7 @@ li:first-child{border-top:0}
 .it{flex:1;min-width:0}
 .it b{display:block;font-weight:500;font-size:14px}
 .it small{display:block;color:var(--mute);font-size:12px;line-height:1.35}
+.pr{flex:none;font-weight:600;font-size:13px;text-align:right;max-width:84px;line-height:1.2}
 .buy{flex:none;text-decoration:none;font-size:12px;font-weight:600;color:#fff;background:var(--c);padding:8px 12px;border-radius:999px;white-space:nowrap}
 .hide{display:none}
 @media (max-width:420px){h1{font-size:38px}main{grid-template-columns:1fr;padding:14px 12px 50px;gap:14px}header{padding:26px 16px 6px}.tabs{padding:10px 12px}}
@@ -49,132 +50,135 @@ li:first-child{border-top:0}
   <div class="legend">
     <span style="--c:var(--exact)">Exact item</span>
     <span style="--c:var(--brand)">Real brand, closest match</span>
-    <span style="--c:var(--dupe)">Dupe (no brand tagged)</span>
+    <span style="--c:var(--dupe)">Dupe (no brand tagged), price range from Google Shopping</span>
   </div>
 </header>
 <nav><div class="tabs" id="tabs"></div></nav>
 <main id="grid"></main>
 <script>
 const G=q=>'https://www.google.com/search?tbm=shop&q='+encodeURIComponent(q);
-const AMZ=q=>'https://www.amazon.com/s?k='+encodeURIComponent(q);
 const E='exact',B='brand',D='dupe';
 const IG=(u,c,r)=>'https://www.instagram.com/'+(r?'reel':'p')+'/'+c+'/';
-const MOON='https://www.moonboot.com/en-us';
+const MB='https://www.moonboot.com/en-us/products/';
+const MOON_W=MB+'80d1400440-a001', MOON_LOW=MB+'80d1409340-a001', MOON_FUR=MB+'80d1408900-a002', MOON_SUEDE=MB+'80d1410050-ml11';
+const SK='https://skims.com/products/the-north-face-x-skims-';
 const looks=[
 {c:'DgsmRo-CBSd',u:'thenorthface',t:'Lilac ski day',cat:'ski',items:[
- ['Powstar Pant, Lilac Haze','The North Face x SKIMS · ~$390',E,'https://skims.com/products/the-north-face-x-skims-powstar-pant-lilac-haze'],
- ['Refina Bodysuit, Lilac Haze','The North Face x SKIMS · $150',E,'https://skims.com/products/the-north-face-x-skims-refina-bodysuit-lilac-haze'],
- ['Osito Evo Trapper Hat','The North Face x SKIMS · $165',E,'https://skims.com/products/the-north-face-x-skims-osito-evo-trapper-hat-lilac-haze'],
- ['Montana Mitt','The North Face x SKIMS · $120',E,'https://skims.com/products/the-north-face-x-skims-montana-mitt-lilac-haze']]},
+ ['Powstar Jacket, Lilac Haze','The North Face x SKIMS',E,SK+'powstar-jacket-lilac-haze','$570'],
+ ['Powstar Pant, Lilac Haze','The North Face x SKIMS',E,SK+'powstar-pant-lilac-haze','$380'],
+ ['Refina Bodysuit, Lilac Haze','The North Face x SKIMS',E,SK+'refina-bodysuit-lilac-haze','$150'],
+ ['Osito Evo Trapper Hat','The North Face x SKIMS',E,SK+'osito-evo-trapper-hat-lilac-haze','$165'],
+ ['Montana Mitt','The North Face x SKIMS',E,SK+'montana-mitt-lilac-haze','$120']]},
 {c:'DgsfcvHoAJT',u:'skims',t:'Reflective camo snowsuit',cat:'ski',items:[
- ['Reflective camo ski jacket + pants','The North Face x SKIMS',B,'https://skims.com/collections/the-north-face-x-skims-outerwear'],
- ['White fluffy earmuffs','Dupe',D,AMZ('white faux fur earmuffs')]]},
+ ['Powstar Jacket, Ghost Grey Digi Camo','The North Face x SKIMS',E,SK+'powstar-jacket-ghost-grey-digi-camo','$570'],
+ ['Powstar Pant, Ghost Grey Digi Camo','The North Face x SKIMS',E,SK+'powstar-pant-ghost-grey-digi-camo','$400'],
+ ['White fluffy earmuffs','Dupe',D,G('white faux fur earmuffs'),'$9–20']]},
 {c:'Dgu6bJdiGXj',u:'jannid',t:'St. Moritz with Kim',cat:'ski',items:[
- ['Super Crop Nuptse Jacket','The North Face x SKIMS',B,G('The North Face x SKIMS Super Crop Nuptse Jacket')],
- ['Camo one piece / leggings','The North Face x SKIMS',B,'https://skims.com/collections/the-north-face-x-skims']]},
+ ['Super Crop Nuptse Jacket, Cosmo','The North Face x SKIMS',B,SK+'super-crop-nuptse-jacket-cosmo','$400'],
+ ['Refina Bodysuit, Ghost Grey Digi Camo','The North Face x SKIMS',B,SK+'refina-bodysuit-ghost-grey-digi-camo','$160']]},
 {c:'DgPMkcyxXue',u:'vidanilsson',t:'Run to Uniqlo',r:1,cat:'every',items:[
- ['Seamless Down Parka (cream)','Uniqlo · her link, she wears M',E,'https://www.uniqlo.com/us/en/products/E478577-000/00'],
- ['Corduroy Volume Trousers (white)','Uniqlo · her link',E,'https://www.uniqlo.com/us/en/products/E487851-000/00'],
- ['HEATTECH Cashmere Blend Turtleneck','Uniqlo · her link',E,'https://www.uniqlo.com/us/en/products/E471601-000/00']]},
+ ['Seamless Down Parka (cream)','Uniqlo · her link, she wears M',E,'https://www.uniqlo.com/us/en/products/E478577-000/00','$129.90'],
+ ['Corduroy Volume Pants (white)','Uniqlo · her link',E,'https://www.uniqlo.com/us/en/products/E487851-000/00','$29.90'],
+ ['HEATTECH Cashmere Blend Turtleneck','Uniqlo · her link',E,'https://www.uniqlo.com/us/en/products/E471601-000/00','$29.90']]},
 {c:'DgYEGGIRfnA',u:'alvablomdahl',t:'Navy "Skimaxxing" suit',r:1,cat:'ski',items:[
- ['Navy ski suit','Cordova (she named it) · likely Ajax in Indigo, $1,890',B,'https://cordova.co/products/ajax'],
- ['Goggles','Perfect Moment (she named it)',B,'https://www.perfectmoment.com/us/en']]},
+ ['Ajax Ski Suit, Indigo','Cordova (she named the brand)',B,'https://cordova.co/products/ajax','$1,890'],
+ ['Ski Goggles','Perfect Moment (she named the brand)',B,'https://www.perfectmoment.com/us/en/p/accessories-goggles-stripe-pm/red-white-stripe','$250']]},
 {c:'DTYv6X0ksXS',u:'cordova.co',t:'Ajax ski suit',cat:'ski',items:[
- ['Ajax Ski Suit (try Glacier for this look)','Cordova · $1,890',E,'https://cordova.co/products/ajax']]},
+ ['Ajax Ski Suit (Glacier for this look)','Cordova',E,'https://cordova.co/products/ajax','$1,890']]},
 {c:'DWHqmNykhtp',u:'cordova.co',t:'Cream puffer + fur hat',cat:'ski',items:[
- ['Ajax Ski Suit','Cordova · $1,890 (the Hoodoo is sold out)',B,'https://cordova.co/products/ajax'],
- ['White fur trapper hat','Dupe',D,AMZ('white faux fur trapper hat women')]]},
+ ['Ajax Ski Suit','Cordova · the Hoodoo is sold out',B,'https://cordova.co/products/ajax','$1,890'],
+ ['White fur trapper hat','Dupe',D,G('white faux fur trapper hat women'),'$17–31']]},
 {c:'Deo9AySAwA3',u:'skiwsage',t:'Sun Valley in Cordova',r:1,cat:'ski',items:[
- ['White ski suit','Cordova (tagged)',B,'https://cordova.co/collections/all'],
- ['HEAD Kore 87 Ti skis','HEAD (tagged)',E,G('HEAD Kore 87 Ti skis')]]},
+ ['Ajax Ski Suit, Glacier','Cordova (tagged)',B,'https://cordova.co/products/ajax','$1,890'],
+ ['Kore 87 Ti W skis','HEAD (tagged) · REI',E,'https://www.rei.com/product/C12251/head-kore-87-ti-w-skis-womens-20262027','$699']]},
 {c:'DgvQEx4CK3L',u:'marinelabezer',t:'Shearling on the lift',cat:'ski',items:[
- ['White shearling ski jacket','Cordova (tagged) · closest: Nozawa Jacket, Bone',B,'https://cordova.co/products/nozawa-jacket'],
- ['Gold mirror goggles','Dupe',D,AMZ('gold mirrored ski goggles women')]]},
+ ['Nozawa Jacket, Bone','Cordova (tagged) · closest match',B,'https://cordova.co/products/nozawa-jacket','$2,400'],
+ ['Gold mirror goggles','Dupe',D,G('gold mirrored ski goggles women'),'$82–120']]},
 {c:'DeixFZzR941',u:'strobebrand',t:'Strobe dream jacket',r:1,cat:'ski',items:[
- ['Gentian jacket, Chalk Beige','Strobe (brand reply: "available online")',E,'https://strobebrand.com/search?q=gentian'],
- ['White ski helmet + pink goggles','Dupe',D,AMZ('white ski helmet women')]]},
+ ['Gentian 3L Shell Jacket, Chalk Beige','Strobe',E,'https://strobebrand.com/product/gentian-3l-shell-jacket-chalk-beige-womens/','€345'],
+ ['White ski helmet','Dupe',D,G('white ski helmet women'),'$88–126']]},
 {c:'Dg7BIfjlVS5',u:'bikbok',t:'Belted white puffer',cat:'ski',items:[
- ['Ski Club belted puffer with fur hood','Bik Bok',B,'https://bikbok.com/'],
- ['White ski pants','Bik Bok Ski Club',B,'https://bikbok.com/']]},
+ ['BALANCE Cortina ski jacket, white','Bik Bok · closest match',B,'https://bikbok.com/no/p/dame-yttertoy-balance-cortina-skijakke-hvit/7384930_F900','1,599 kr'],
+ ['BALANCE Cortina ski pants, white','Bik Bok',B,'https://bikbok.com/no/p/dame-bukser-balance-cortina-skibukse-hvit/7384931_F900','1,299 kr']]},
 {c:'DgxuxtyDfGU',u:'mariannnan',t:'Bik Bok ski club',cat:'ski',items:[
- ['White puffer + ski pants','Bik Bok (tagged)',B,'https://bikbok.com/'],
- ['White low snow boots','Moon Boot Icon Low',B,MOON]]},
+ ['BALANCE Cortina ski jacket, white','Bik Bok (tagged)',B,'https://bikbok.com/no/p/dame-yttertoy-balance-cortina-skijakke-hvit/7384930_F900','1,599 kr'],
+ ['BALANCE Snow bunny pants, white','Bik Bok',B,'https://bikbok.com/no/p/dame-bukser-balance-snow-bunny-bukser-hvit/7384932_F900','1,099 kr'],
+ ['Icon Low White Nylon Boots','Moon Boot',B,MOON_LOW,'$215']]},
 {c:'DgkVl7aDtxL',u:'missd.world',t:'ALTITUDE belted set',cat:'ski',items:[
- ['ALTITUDE belted ski jacket (cream)','MISSD',B,'https://missd.com.ua/'],
- ['ALTITUDE flare ski pants','MISSD',B,'https://missd.com.ua/'],
- ['Flare ski pants, cheaper','Dupe',D,AMZ('women cream flare ski pants')]]},
+ ['ALTITUDE jacket + flare pants','MISSD · not on their site yet, only the suits',B,'https://missd.com.ua/ski-collection-altitude','suits 38,999 UAH'],
+ ['Cream flare ski pants','Dupe',D,G('women cream flare ski pants'),'$166–319']]},
 {c:'DgqBZ4qDcXs',u:'annamaratovna',t:'All black on the slope',cat:'ski',items:[
- ['Cropped black puffer','The North Face (tagged)',B,G('The North Face women cropped Nuptse black')],
- ['Black ski overalls','Sela (tagged, Russia) · dupe below',B,AMZ('women black slim ski overalls flare')],
- ['Brown gloves','befree (tagged)',D,AMZ('brown leather ski gloves women')]]},
+ ['Cropped black puffer','The North Face (tagged)',B,G('The North Face women cropped Nuptse black'),'$236–330'],
+ ['Slim black ski overalls','Sela (tagged, Russia only) · dupe',D,G('women black slim ski overalls flare'),'$160–270'],
+ ['Brown ski gloves','Dupe',D,G('brown leather ski gloves women'),'$70–85']]},
 {c:'Dgvbe9CpZj1',u:'_jassowen',t:'Snow angel',cat:'ski',items:[
- ['Snow Society Knit Sweater, Cream Print','Hello Molly',E,'https://www.hellomolly.com/products/snow-society-wool-blend-knit-sweater-cream-print'],
- ['Snow Society Knit Shorts','Hello Molly',E,'https://www.hellomolly.com/products/snow-society-wool-blend-knit-shorts-cream-print'],
- ['White lace-up snow boots','Moon Boot Icon (my match)',B,MOON],
- ['Fur hat','Dupe',D,AMZ('beige faux fur cossack hat women')]]},
+ ['Snow Society Knit Sweater, Cream Print','Hello Molly',E,'https://www.hellomolly.com/products/snow-society-wool-blend-knit-sweater-cream-print','$89.95'],
+ ['Snow Society Knit Shorts, Cream Print','Hello Molly',E,'https://www.hellomolly.com/products/snow-society-wool-blend-knit-shorts-cream-print','$69.95'],
+ ['Icon White Nylon Boots','Moon Boot (my match)',B,MOON_W,'from $175'],
+ ['Fur hat','Dupe',D,G('beige faux fur cossack hat women'),'$17–26']]},
 {c:'Dg7OM4oHPsA',u:'carlotaburch',t:'St. Moritz all white',cat:'snow',items:[
- ['Cropped white faux fur jacket','Dupe (she says it\u2019s faux)',D,AMZ('white cropped faux fur jacket women')],
- ['White fur hat','Dupe',D,AMZ('white faux fur russian hat women')],
- ['Icon Faux Fur boots, white','Moon Boot (#moonboots)',E,'https://www.zappos.com/product/10019648/color/14'],
- ['White thick leggings','Dupe',D,AMZ('white fleece lined leggings women')]]},
+ ['Cropped white faux fur jacket','Dupe (she says it\u2019s faux)',D,G('white cropped faux fur jacket women'),'$48–80'],
+ ['White fur hat','Dupe',D,G('white faux fur russian hat women'),'$14–28'],
+ ['Icon White Faux-Fur Boots','Moon Boot (#moonboots)',E,MOON_FUR,'from $320'],
+ ['White fleece-lined leggings','Dupe',D,G('white fleece lined leggings women'),'$13–25']]},
 {c:'DgNLdENkS-6',u:'parvina.kanbar',t:'Fur in the snow',cat:'snow',items:[
- ['White faux fur coat','Dupe',D,AMZ('white faux fur coat women')],
- ['White fur hat','Dupe',D,AMZ('white faux fur hat women')],
- ['White snow boots','Moon Boot Icon (my match)',B,MOON],
- ['White top-handle bag','Dupe',D,AMZ('white top handle structured bag women')]]},
+ ['White faux fur coat','Dupe',D,G('white faux fur coat women'),'$56–100'],
+ ['White fur hat','Dupe',D,G('white faux fur hat women'),'$17–32'],
+ ['Icon White Nylon Boots','Moon Boot (my match)',B,MOON_W,'from $175'],
+ ['White top-handle bag','Dupe',D,G('white top handle structured bag women'),'$69–159']]},
 {c:'Dgh-gp9DYDo',u:'nika_yammys',t:'Long beige fur',cat:'snow',items:[
- ['Long beige faux fur coat','Dupe',D,AMZ('long beige faux fur coat women')],
- ['Cream cable knit set','Bo+Tee Cable Knit, Snow',B,'https://boandtee.com/products/cable-knit-trousers-in-snow'],
- ['Brown suede snow boots','Moon Boot Icon Suede',B,MOON],
- ['Cream knit mittens','Dupe',D,AMZ('cream knit mittens women')]]},
+ ['Long beige faux fur coat','Dupe',D,G('long beige faux fur coat women'),'$111–159'],
+ ['Cable Knit Wide-Leg Trousers, Snow','Bo+Tee · closest match',B,'https://boandtee.com/products/cable-knit-trousers-in-snow','£70'],
+ ['Icon Low Suede Brown Boots','Moon Boot · closest match',B,MOON_SUEDE,'$450'],
+ ['Cream knit mittens','Dupe',D,G('cream knit mittens women'),'$17–26']]},
 {c:'Dg-vifpkTF-',u:'mariannnan',t:'Giant fur hood',cat:'snow',items:[
- ['White fur hooded coat','Dupe',D,AMZ('white faux fur hooded coat women oversized')],
- ['Cream beanie','Dupe',D,AMZ('cream cashmere beanie women')]]},
+ ['White fur hooded coat','Dupe',D,G('white faux fur hooded coat women oversized'),'$62–119'],
+ ['Cream beanie','Dupe',D,G('cream cashmere beanie women'),'$50–75']]},
 {c:'DgSwJD1kaM0',u:'aiemilyrae',t:'Fox fur coat',cat:'snow',items:[
- ['Oversized faux fox fur coat','Dupe (no tag, AI account)',D,AMZ('oversized faux fox fur coat women white')]]},
+ ['Oversized faux fox fur coat','Dupe (no tag, AI account)',D,G('oversized faux fox fur coat women white'),'$85–130']]},
 {c:'Dgfx-bPgONs',u:'hollyjai',t:'Plane cozy',cat:'cozy',items:[
- ['Cream fur hooded coat','Dupe',D,AMZ('cream faux fur hooded coat women')],
- ['Cream joggers','Dupe',D,AMZ('cream wide leg sweatpants women')],
- ['Ultra Mini boots, chestnut','UGG',B,'https://www.ugg.com/women-boots-classic-boots/'],
- ['Fluffy woven bag','Dupe',D,AMZ('fluffy straw tote bag faux fur')]]},
+ ['Cream fur hooded coat','Dupe',D,G('cream faux fur hooded coat women'),'$81–119'],
+ ['Cream joggers','Dupe',D,G('cream wide leg sweatpants women'),'$26–35'],
+ ['Classic Ultra Mini, Chestnut','UGG',E,'https://www.ugg.com/women-boots/classic-ultra-mini/1116109.html','$165'],
+ ['Fluffy woven bag','Dupe',D,G('fluffy straw tote bag faux fur'),'$48–85']]},
 {c:'DgavUfqEZoJ',u:'mariannnan',t:'Winter suitcase',cat:'snow',items:[
- ['Moon Boot Icon, white','Moon Boot',E,MOON],
- ['Polo Bear sweater, cream','Ralph Lauren',E,G('Ralph Lauren Polo Bear sweater cream women')],
- ['Celine beanie, cream','Celine',E,G('Celine cashmere beanie cream')],
- ['Dior fluffy socks','Dior',E,G('Dior logo socks white')],
- ['Suede flap bag','Chanel (pre-loved)',E,G('Chanel classic flap bag suede beige')],
- ['Grey cable knit pants','Dupe',D,AMZ('grey cable knit wide leg pants women')]]},
+ ['Icon White Nylon Boots','Moon Boot',E,MOON_W,'from $175'],
+ ['Polo Bear Cotton Crewneck, cream','Ralph Lauren',B,'https://www.ralphlauren.com/women-clothing-sweaters/polo-bear-cotton-crewneck-sweater/100083337.html','$398'],
+ ['Triomphe cashmere beanie','Celine · only black in stock (Mr Porter)',B,'https://www.mrporter.com/en-us/mens/product/celine/accessories/beanies/triomphe-logo-embroidered-cashmere-beanie/46376663163008462','$650'],
+ ['Dior socks','Dior · her fluffy pair isn\u2019t sold now',B,'https://www.dior.com/en_us/fashion/womens-fashion/accessories/socks','see page'],
+ ['Suede flap bag','Chanel · not sold online, pre-loved only',B,G('Chanel classic flap bag suede beige'),'pre-loved'],
+ ['Grey cable knit pants','Dupe',D,G('grey cable knit wide leg pants women'),'$30–38']]},
 {c:'DgaH-Szgpk0',u:'ronjaaslund',t:'Dear Santa',cat:'snow',items:[
- ['Cable Knit Zip-Up Hoodie, Snow','Bo+Tee (tagged) · $80',E,'https://boandtee.com/products/cable-knit-zip-up-hoodie-in-snow'],
- ['Faux fur hood scarf','Dupe',D,AMZ('faux fur hooded scarf women cream')],
- ['Snow boots','Moon Boot (tagged)',B,MOON],
- ['Suitcase','Rimowa (tagged)',B,'https://www.rimowa.com/us/en/home']]},
+ ['Cable Knit Zip-Up Hoodie, Snow','Bo+Tee (tagged)',E,'https://boandtee.com/products/cable-knit-zip-up-hoodie-in-snow','£80'],
+ ['Faux fur hood scarf','Dupe',D,G('faux fur hooded scarf women cream'),'$20–40'],
+ ['Icon White Nylon Boots','Moon Boot (tagged)',B,MOON_W,'from $175'],
+ ['Original Cabin, Silver','Rimowa (tagged)',E,'https://www.rimowa.com/us/en/luggage/colour/silver/cabin/92653004.html','$1,550']]},
 {c:'DgnFb6vDQWG',u:'nika_yammys',t:'Cable knit balcony',cat:'cozy',items:[
- ['Fur-trim hooded cable crop sweater','Dupe',D,AMZ('cable knit hooded crop sweater faux fur trim')],
- ['Cream cable knit pants','Bo+Tee Wide-Leg, Snow · $70',B,'https://boandtee.com/products/cable-knit-trousers-in-snow'],
- ['Fluffy snow boots','Dupe',D,AMZ('fluffy faux fur snow boots women cream')]]},
+ ['Fur-trim hooded cable crop sweater','Dupe',D,G('cable knit hooded crop sweater faux fur trim'),'$21–36'],
+ ['Cable Knit Wide-Leg Trousers, Snow','Bo+Tee · closest match',B,'https://boandtee.com/products/cable-knit-trousers-in-snow','£70'],
+ ['Fluffy snow boots','Dupe',D,G('fluffy faux fur snow boots women cream'),'$30–60']]},
 {c:'DDHbgSAKtfu',u:'hollyjai',t:'Bo+Tee cable knit set',cat:'cozy',items:[
- ['Cable Knit Zip-Up Hoodie, Snow','Bo+Tee · $80',E,'https://boandtee.com/products/cable-knit-zip-up-hoodie-in-snow'],
- ['Cable Knit Wide-Leg Trousers, Snow','Bo+Tee · $70',E,'https://boandtee.com/products/cable-knit-trousers-in-snow'],
- ['Cream earmuffs','Dupe',D,AMZ('cream knit earmuffs women')],
- ['Tan leather tote','Dupe',D,AMZ('tan leather tote bag women')]]},
+ ['Cable Knit Zip-Up Hoodie, Snow','Bo+Tee',E,'https://boandtee.com/products/cable-knit-zip-up-hoodie-in-snow','£80'],
+ ['Cable Knit Wide-Leg Trousers, Snow','Bo+Tee',E,'https://boandtee.com/products/cable-knit-trousers-in-snow','£70'],
+ ['Cream earmuffs','Dupe',D,G('cream knit earmuffs women'),'$12–19'],
+ ['Tan leather tote','Dupe',D,G('tan leather tote bag women'),'$120–159']]},
 {c:'DhBRPe1gb8o',u:'hollyjai',t:'Lapland cabin knit',cat:'cozy',items:[
- ['Cream ribbed knit crop top + flares','Dupe (no tag; people asked, no answer)',D,AMZ('cream ribbed knit crop top flare pants set women')]]},
+ ['Cream ribbed crop top + flares','Dupe (no tag; people asked, no answer)',D,G('cream ribbed knit crop top flare pants set women'),'$22–35']]},
 {c:'DIg9socKH07',u:'hollyjai',t:'Pink pointelle romper',cat:'cozy',items:[
- ['Pointelle Romper','Lounge (tagged) · pink sold out, plum $45',B,'https://lounge.com/products/pointelle-romper-plum'],
- ['Pink pointelle romper','Dupe',D,AMZ('pink pointelle romper long sleeve')]]},
+ ['Pointelle Romper, Plum','Lounge (tagged) · pink sold out',B,'https://lounge.com/products/pointelle-romper-plum','£45'],
+ ['Pink pointelle romper','Dupe',D,G('pink pointelle romper long sleeve'),'$23–38']]},
 {c:'DdybgebjGWV',u:'doreandrose',t:'Pointelle sleep set',cat:'cozy',items:[
- ['Pointelle Cami and Short Set, Yellow Rose','Dore & Rose · $60',E,'https://doreandrose.com/products/pointelle-cami-and-short-set-yellow-rose-print']]},
+ ['Pointelle Cami and Short Set, Yellow Rose','Dore & Rose',E,'https://doreandrose.com/products/pointelle-cami-and-short-set-yellow-rose-print','€60']]},
 {c:'DbnR5-dk8-2',u:'emilyvenz',t:'Girl world grey set',cat:'every',items:[
- ['Grey long sleeve + leggings','CSB (tagged)',B,'https://www.shopcsb.com/products/form-fold-over-legging-dusty-grey'],
- ['Speedy bag','Louis Vuitton',E,G('Louis Vuitton Speedy 25 monogram')]]},
+ ['Form Fold Over Leggings, Dusty Grey','CSB (tagged)',B,'https://www.shopcsb.com/products/form-fold-over-legging-dusty-grey','$34'],
+ ['Speedy 25, Monogram','Louis Vuitton',E,'https://us.louisvuitton.com/eng-us/products/speedy-25-monogram-nvprod5320019v/M46977','$1,980']]},
 {c:'DcjBodFDk7K',u:'perezjulianew',t:'White flares',cat:'every',items:[
- ['Signature Scrunch Flares, Frost','Velocity Activewear (tagged) · AU$88',B,'https://velocityactivewear.com.au/products/signature-scrunch-flares-frost'],
- ['Ribbed Off Shoulder Long Sleeve, White','Velocity Activewear · AU$60',B,'https://velocityactivewear.com.au/products/ribbed-off-shoulder-long-sleeve-white']]},
+ ['Signature Scrunch Flares, Frost','Velocity Activewear (tagged)',B,'https://velocityactivewear.com.au/products/signature-scrunch-flares-frost','A$88'],
+ ['Ribbed Off Shoulder Long Sleeve, White','Velocity Activewear',B,'https://velocityactivewear.com.au/products/ribbed-off-shoulder-long-sleeve-white','A$60']]},
 {c:'DU19U98kRP6',u:'maarebeaar',t:'Mocha jumpsuit',r:1,cat:'every',items:[
- ['NeoCloud Flare Jumpsuit, Falcon','TLF (tagged) · $63, code TLF-MAARE',B,'https://www.tlfapparel.com/products/tlf-neocloud-flare-jumpsuit-falcon']]},
+ ['NeoCloud Flare Jumpsuit, Falcon','TLF (tagged) · code TLF-MAARE',B,'https://www.tlfapparel.com/products/tlf-neocloud-flare-jumpsuit-falcon','$63']]},
 {c:'DNiIjc8z8-9',u:'emilyvenz',t:'Fairy dress',cat:'every',items:[
- ['Sheer butter flower dress','Mirror Palais (tagged)',B,'https://mirrorpalais.com/collections/all']]}
+ ['Sheer butter flower dress','Mirror Palais (tagged) · exact dress not named',B,'https://mirrorpalais.com/collections/all','$595–2,330']]}
 ];
 const cats=[['all','All'],['ski','Ski'],['snow','Snow & fur'],['cozy','Cozy knits'],['every','Everyday']];
 const grid=document.getElementById('grid'),tabs=document.getElementById('tabs');
@@ -182,7 +186,7 @@ const col={exact:'var(--exact)',brand:'var(--brand)',dupe:'var(--dupe)'};
 grid.innerHTML=looks.map(l=>`<article class="card" data-cat="${l.cat}">
 <div class="ph"><img loading="lazy" src="img/${l.c}.jpg?v=2" alt="${l.t}"><a href="${IG(l.u,l.c,l.r)}" target="_blank" rel="noopener">See post</a></div>
 <div class="body"><div class="who">@${l.u}</div><div class="ttl">${l.t}</div></div>
-<ul>${l.items.map(i=>`<li style="--c:${col[i[2]]}"><span class="dot"></span><span class="it"><b>${i[0]}</b><small>${i[1]}</small></span><a class="buy" href="${i[3]}" target="_blank" rel="noopener">${i[2]==='dupe'?'Find dupe':'Buy it here'}</a></li>`).join('')}</ul></article>`).join('');
+<ul>${l.items.map(i=>`<li style="--c:${col[i[2]]}"><span class="dot"></span><span class="it"><b>${i[0]}</b><small>${i[1]}</small></span><span class="pr">${i[4]}</span><a class="buy" href="${i[3]}" target="_blank" rel="noopener">${i[2]==='dupe'?'Find dupe':'Buy it here'}</a></li>`).join('')}</ul></article>`).join('');
 tabs.innerHTML=cats.map((c,i)=>`<button data-c="${c[0]}" class="${i?'':'on'}">${c[1]} <span style="opacity:.55">${c[0]==='all'?looks.length:looks.filter(l=>l.cat===c[0]).length}</span></button>`).join('');
 tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.c!=='all'&&c.dataset.cat!==b.dataset.c));scrollTo({top:0,behavior:'smooth'})};
 </script>
