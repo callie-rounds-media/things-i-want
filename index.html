@@ -180,7 +180,7 @@ const cats=[['all','All'],['ski','Ski'],['snow','Snow & fur'],['cozy','Cozy knit
 const grid=document.getElementById('grid'),tabs=document.getElementById('tabs');
 const col={exact:'var(--exact)',brand:'var(--brand)',dupe:'var(--dupe)'};
 grid.innerHTML=looks.map(l=>`<article class="card" data-cat="${l.cat}">
-<div class="ph"><img loading="lazy" src="img/${l.c}.jpg" alt="${l.t}"><a href="${IG(l.u,l.c,l.r)}" target="_blank" rel="noopener">See post</a></div>
+<div class="ph"><img loading="lazy" src="img/${l.c}.jpg?v=2" alt="${l.t}"><a href="${IG(l.u,l.c,l.r)}" target="_blank" rel="noopener">See post</a></div>
 <div class="body"><div class="who">@${l.u}</div><div class="ttl">${l.t}</div></div>
 <ul>${l.items.map(i=>`<li style="--c:${col[i[2]]}"><span class="dot"></span><span class="it"><b>${i[0]}</b><small>${i[1]}</small></span><a class="buy" href="${i[3]}" target="_blank" rel="noopener">${i[2]==='dupe'?'Find dupe':'Buy it here'}</a></li>`).join('')}</ul></article>`).join('');
 tabs.innerHTML=cats.map((c,i)=>`<button data-c="${c[0]}" class="${i?'':'on'}">${c[1]} <span style="opacity:.55">${c[0]==='all'?looks.length:looks.filter(l=>l.cat===c[0]).length}</span></button>`).join('');
