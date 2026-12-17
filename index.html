@@ -50,7 +50,7 @@ li:first-child{border-top:0}
   <div class="legend">
     <span style="--c:var(--exact)">Exact item</span>
     <span style="--c:var(--brand)">Real brand, closest match</span>
-    <span style="--c:var(--dupe)">Dupe (no brand tagged), price range from Google Shopping</span>
+    <span style="--c:var(--dupe)">Dupe (no brand tagged), price range from Google Shopping. ~ = converted to USD today</span>
   </div>
 </header>
 <nav><div class="tabs" id="tabs"></div></nav>
@@ -95,17 +95,17 @@ const looks=[
  ['Nozawa Jacket, Bone','Cordova (tagged) · closest match',B,'https://cordova.co/products/nozawa-jacket','$2,400'],
  ['Gold mirror goggles','Dupe',D,G('gold mirrored ski goggles women'),'$82–120']]},
 {c:'DeixFZzR941',u:'strobebrand',t:'Strobe dream jacket',r:1,cat:'ski',items:[
- ['Gentian 3L Shell Jacket, Chalk Beige','Strobe',E,'https://strobebrand.com/product/gentian-3l-shell-jacket-chalk-beige-womens/','€345'],
+ ['Gentian 3L Shell Jacket, Chalk Beige','Strobe',E,'https://strobebrand.com/product/gentian-3l-shell-jacket-chalk-beige-womens/','~$369'],
  ['White ski helmet','Dupe',D,G('white ski helmet women'),'$88–126']]},
 {c:'Dg7BIfjlVS5',u:'bikbok',t:'Belted white puffer',cat:'ski',items:[
- ['BALANCE Cortina ski jacket, white','Bik Bok · closest match',B,'https://bikbok.com/no/p/dame-yttertoy-balance-cortina-skijakke-hvit/7384930_F900','1,599 kr'],
- ['BALANCE Cortina ski pants, white','Bik Bok',B,'https://bikbok.com/no/p/dame-bukser-balance-cortina-skibukse-hvit/7384931_F900','1,299 kr']]},
+ ['BALANCE Cortina ski jacket, white','Bik Bok · closest match',B,'https://bikbok.com/no/p/dame-yttertoy-balance-cortina-skijakke-hvit/7384930_F900','~$158'],
+ ['BALANCE Cortina ski pants, white','Bik Bok',B,'https://bikbok.com/no/p/dame-bukser-balance-cortina-skibukse-hvit/7384931_F900','~$128']]},
 {c:'DgxuxtyDfGU',u:'mariannnan',t:'Bik Bok ski club',cat:'ski',items:[
- ['BALANCE Cortina ski jacket, white','Bik Bok (tagged)',B,'https://bikbok.com/no/p/dame-yttertoy-balance-cortina-skijakke-hvit/7384930_F900','1,599 kr'],
- ['BALANCE Snow bunny pants, white','Bik Bok',B,'https://bikbok.com/no/p/dame-bukser-balance-snow-bunny-bukser-hvit/7384932_F900','1,099 kr'],
+ ['BALANCE Cortina ski jacket, white','Bik Bok (tagged)',B,'https://bikbok.com/no/p/dame-yttertoy-balance-cortina-skijakke-hvit/7384930_F900','~$158'],
+ ['BALANCE Snow bunny pants, white','Bik Bok',B,'https://bikbok.com/no/p/dame-bukser-balance-snow-bunny-bukser-hvit/7384932_F900','~$108'],
  ['Icon Low White Nylon Boots','Moon Boot',B,MOON_LOW,'$215']]},
 {c:'DgkVl7aDtxL',u:'missd.world',t:'ALTITUDE belted set',cat:'ski',items:[
- ['ALTITUDE jacket + flare pants','MISSD · not on their site yet, only the suits',B,'https://missd.com.ua/ski-collection-altitude','suits 38,999 UAH'],
+ ['ALTITUDE jacket + flare pants','MISSD · not on their site yet, only the suits',B,'https://missd.com.ua/ski-collection-altitude','suits ~$860'],
  ['Cream flare ski pants','Dupe',D,G('women cream flare ski pants'),'$166–319']]},
 {c:'DgqBZ4qDcXs',u:'annamaratovna',t:'All black on the slope',cat:'ski',items:[
  ['Cropped black puffer','The North Face (tagged)',B,G('The North Face women cropped Nuptse black'),'$236–330'],
@@ -128,7 +128,7 @@ const looks=[
  ['White top-handle bag','Dupe',D,G('white top handle structured bag women'),'$69–159']]},
 {c:'Dgh-gp9DYDo',u:'nika_yammys',t:'Long beige fur',cat:'snow',items:[
  ['Long beige faux fur coat','Dupe',D,G('long beige faux fur coat women'),'$111–159'],
- ['Cable Knit Wide-Leg Trousers, Snow','Bo+Tee · closest match',B,'https://boandtee.com/products/cable-knit-trousers-in-snow','£70'],
+ ['Cable Knit Wide-Leg Trousers, Snow','Bo+Tee · closest match',B,'https://boandtee.com/products/cable-knit-trousers-in-snow','~$89'],
  ['Icon Low Suede Brown Boots','Moon Boot · closest match',B,MOON_SUEDE,'$450'],
  ['Cream knit mittens','Dupe',D,G('cream knit mittens women'),'$17–26']]},
 {c:'Dg-vifpkTF-',u:'mariannnan',t:'Giant fur hood',cat:'snow',items:[
@@ -149,32 +149,32 @@ const looks=[
  ['Suede flap bag','Chanel · not sold online, pre-loved only',B,G('Chanel classic flap bag suede beige'),'pre-loved'],
  ['Grey cable knit pants','Dupe',D,G('grey cable knit wide leg pants women'),'$30–38']]},
 {c:'DgaH-Szgpk0',u:'ronjaaslund',t:'Dear Santa',cat:'snow',items:[
- ['Cable Knit Zip-Up Hoodie, Snow','Bo+Tee (tagged)',E,'https://boandtee.com/products/cable-knit-zip-up-hoodie-in-snow','£80'],
+ ['Cable Knit Zip-Up Hoodie, Snow','Bo+Tee (tagged)',E,'https://boandtee.com/products/cable-knit-zip-up-hoodie-in-snow','~$102'],
  ['Faux fur hood scarf','Dupe',D,G('faux fur hooded scarf women cream'),'$20–40'],
  ['Icon White Nylon Boots','Moon Boot (tagged)',B,MOON_W,'from $175'],
  ['Original Cabin, Silver','Rimowa (tagged)',E,'https://www.rimowa.com/us/en/luggage/colour/silver/cabin/92653004.html','$1,550']]},
 {c:'DgnFb6vDQWG',u:'nika_yammys',t:'Cable knit balcony',cat:'cozy',items:[
  ['Fur-trim hooded cable crop sweater','Dupe',D,G('cable knit hooded crop sweater faux fur trim'),'$21–36'],
- ['Cable Knit Wide-Leg Trousers, Snow','Bo+Tee · closest match',B,'https://boandtee.com/products/cable-knit-trousers-in-snow','£70'],
+ ['Cable Knit Wide-Leg Trousers, Snow','Bo+Tee · closest match',B,'https://boandtee.com/products/cable-knit-trousers-in-snow','~$89'],
  ['Fluffy snow boots','Dupe',D,G('fluffy faux fur snow boots women cream'),'$30–60']]},
 {c:'DDHbgSAKtfu',u:'hollyjai',t:'Bo+Tee cable knit set',cat:'cozy',items:[
- ['Cable Knit Zip-Up Hoodie, Snow','Bo+Tee',E,'https://boandtee.com/products/cable-knit-zip-up-hoodie-in-snow','£80'],
- ['Cable Knit Wide-Leg Trousers, Snow','Bo+Tee',E,'https://boandtee.com/products/cable-knit-trousers-in-snow','£70'],
+ ['Cable Knit Zip-Up Hoodie, Snow','Bo+Tee',E,'https://boandtee.com/products/cable-knit-zip-up-hoodie-in-snow','~$102'],
+ ['Cable Knit Wide-Leg Trousers, Snow','Bo+Tee',E,'https://boandtee.com/products/cable-knit-trousers-in-snow','~$89'],
  ['Cream earmuffs','Dupe',D,G('cream knit earmuffs women'),'$12–19'],
  ['Tan leather tote','Dupe',D,G('tan leather tote bag women'),'$120–159']]},
 {c:'DhBRPe1gb8o',u:'hollyjai',t:'Lapland cabin knit',cat:'cozy',items:[
  ['Cream ribbed crop top + flares','Dupe (no tag; people asked, no answer)',D,G('cream ribbed knit crop top flare pants set women'),'$22–35']]},
 {c:'DIg9socKH07',u:'hollyjai',t:'Pink pointelle romper',cat:'cozy',items:[
- ['Pointelle Romper, Plum','Lounge (tagged) · pink sold out',B,'https://lounge.com/products/pointelle-romper-plum','£45'],
+ ['Pointelle Romper, Plum','Lounge (tagged) · pink sold out',B,'https://lounge.com/products/pointelle-romper-plum','~$57'],
  ['Pink pointelle romper','Dupe',D,G('pink pointelle romper long sleeve'),'$23–38']]},
 {c:'DdybgebjGWV',u:'doreandrose',t:'Pointelle sleep set',cat:'cozy',items:[
- ['Pointelle Cami and Short Set, Yellow Rose','Dore & Rose',E,'https://doreandrose.com/products/pointelle-cami-and-short-set-yellow-rose-print','€60']]},
+ ['Pointelle Cami and Short Set, Yellow Rose','Dore & Rose',E,'https://doreandrose.com/products/pointelle-cami-and-short-set-yellow-rose-print','~$64']]},
 {c:'DbnR5-dk8-2',u:'emilyvenz',t:'Girl world grey set',cat:'every',items:[
  ['Form Fold Over Leggings, Dusty Grey','CSB (tagged)',B,'https://www.shopcsb.com/products/form-fold-over-legging-dusty-grey','$34'],
  ['Speedy 25, Monogram','Louis Vuitton',E,'https://us.louisvuitton.com/eng-us/products/speedy-25-monogram-nvprod5320019v/M46977','$1,980']]},
 {c:'DcjBodFDk7K',u:'perezjulianew',t:'White flares',cat:'every',items:[
- ['Signature Scrunch Flares, Frost','Velocity Activewear (tagged)',B,'https://velocityactivewear.com.au/products/signature-scrunch-flares-frost','A$88'],
- ['Ribbed Off Shoulder Long Sleeve, White','Velocity Activewear',B,'https://velocityactivewear.com.au/products/ribbed-off-shoulder-long-sleeve-white','A$60']]},
+ ['Signature Scrunch Flares, Frost','Velocity Activewear (tagged)',B,'https://velocityactivewear.com.au/products/signature-scrunch-flares-frost','~$56'],
+ ['Ribbed Off Shoulder Long Sleeve, White','Velocity Activewear',B,'https://velocityactivewear.com.au/products/ribbed-off-shoulder-long-sleeve-white','~$38']]},
 {c:'DU19U98kRP6',u:'maarebeaar',t:'Mocha jumpsuit',r:1,cat:'every',items:[
  ['NeoCloud Flare Jumpsuit, Falcon','TLF (tagged) · code TLF-MAARE',B,'https://www.tlfapparel.com/products/tlf-neocloud-flare-jumpsuit-falcon','$63']]},
 {c:'DNiIjc8z8-9',u:'emilyvenz',t:'Fairy dress',cat:'every',items:[
